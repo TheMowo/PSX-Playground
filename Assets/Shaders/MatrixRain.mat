@@ -34,10 +34,10 @@ Material:
     m_Ints: []
     m_Floats:
     - _Brightness: 6
-    - _GridSize: 80
-    - _Speed: 0.3
-    - _TrailLength: 18
+    - _GridSize: 50
+    - _Speed: 0.2
+    - _TrailLength: 30
     m_Colors:
-    - _Tint: {r: 0, g: 1, b: 0, a: 1}
+    - _Tint: {r: 0.10135279, g: 0.24528301, b: 0.10135279, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

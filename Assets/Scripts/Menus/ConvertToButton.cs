@@ -1,6 +1,6 @@
+
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Collider))]
 public class ConvertToButton : MonoBehaviour
@@ -10,8 +10,6 @@ public class ConvertToButton : MonoBehaviour
     public ConvertToButton down;
     public ConvertToButton left;
     public ConvertToButton right;
-
-    [SerializeField] private RenderTexture rentex;
 
     [Header("Button Events")]
     [SerializeField] private UnityEvent onClick;
@@ -32,7 +30,8 @@ public class ConvertToButton : MonoBehaviour
 
     private void Awake()
     {
-        cachedRenderer = buttonVisualObject.GetComponent<Renderer>();
+        if (buttonVisualObject != null)
+            cachedRenderer = buttonVisualObject.GetComponent<Renderer>();
 
         ColorUtility.TryParseHtmlString(normalHex, out normalColor);
         ColorUtility.TryParseHtmlString(hoverHex, out hoverColor);
@@ -41,50 +40,13 @@ public class ConvertToButton : MonoBehaviour
         SetColor(normalColor);
     }
 
-    private void Update()
-    {
-        HandlePointerHover();
-    }
-
-    private void HandlePointerHover()
-    {
-        if (M_MenuCam.Instance == null)
-            return;
-
-        Vector2 pointerPosition = GetPointerPosition();
-
-        Ray ray = M_MenuCam.Instance.GetActiveCameraRay(pointerPosition, rentex);
-
-        if (Physics.Raycast(ray, out RaycastHit hit))
-        {
-            if (hit.collider.gameObject == gameObject)
-            {
-                if (!IsHovered)
-                {
-                    WorldButtonNavigator.Instance?.SelectButton(this);
-                }
-            }
-        }
-    }
-
-    private Vector2 GetPointerPosition()
-    {
-        if (Mouse.current != null)
-            return Mouse.current.position.ReadValue();
-
-        return Vector2.zero;
-    }
-
     public void HandleSelect()
     {
         if (IsHovered)
             return;
 
         IsHovered = true;
-
         SetColor(hoverColor);
-
-        //SoundManager.Instance?.PlayUIHover();
     }
 
     public void HandleDeselect()
@@ -93,25 +55,18 @@ public class ConvertToButton : MonoBehaviour
             return;
 
         IsHovered = false;
-
         SetColor(normalColor);
     }
 
     public void HandlePress()
     {
         SetColor(pressedColor);
-
-        //SoundManager.Instance?.PlayUIClick();
-
         onClick?.Invoke();
     }
 
     public void HandleRelease()
     {
-        if (IsHovered)
-            SetColor(hoverColor);
-        else
-            SetColor(normalColor);
+        SetColor(IsHovered ? hoverColor : normalColor);
     }
 
     private void SetColor(Color color)
