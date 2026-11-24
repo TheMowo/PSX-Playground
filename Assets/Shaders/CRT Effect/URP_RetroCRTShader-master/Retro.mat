@@ -54,7 +54,7 @@ Material:
     - STATIC: 0
     - TOGGLE_EFFECT: 0
     - Vector1_1BFF6B46: 512
-    - Vector1_5660967D: 1
+    - Vector1_5660967D: 2
     - Vector1_63AA1B2A: 0.2
     - Vector1_96113905: 100
     - Vector1_DF019693: 0.5
@@ -62,6 +62,7 @@ Material:
     - _CRTWarpIntensity: 0.85
     - _DistanceApart: 0.69
     - _DistortionStrength: 0.02
+    - _FadeEffect: 1
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ScanlineHeight: 0.79
@@ -70,7 +71,7 @@ Material:
     - _StaticStrength: 10.6
     - _Toggle_Effect: 0
     m_Colors:
-    - _CRTWarpStrength: {r: 0.35, g: 0.76, b: 0, a: 0}
+    - _CRTWarpStrength: {r: 1.49, g: 0.76, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &6657729383248154032
