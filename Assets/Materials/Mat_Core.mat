@@ -39,7 +39,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _EmissionStrength: -0.06
-    - _Fresnel_Power: 0.68
+    - _Fresnel_Power: 0.15
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:

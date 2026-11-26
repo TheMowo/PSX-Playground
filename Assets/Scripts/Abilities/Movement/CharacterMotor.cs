@@ -399,20 +399,13 @@ public class CharacterMotor : MonoBehaviour
 
         SetSlideCapsule();
 
-        Vector3 horizontalVelocity = new Vector3(
-            velocity.x,
-            0f,
-            velocity.z);
+        Vector3 horizontalVelocity = new Vector3(velocity.x, 0f, velocity.z);
 
-        float currentSpeed =
-            Mathf.Max(horizontalVelocity.magnitude, moveSpeed);
+        float currentSpeed = Mathf.Max(horizontalVelocity.magnitude, moveSpeed);
 
         currentSpeed *= slideMultiplier;
 
-        Vector3 slideDir =
-            horizontalVelocity.sqrMagnitude > 0.1f
-                ? horizontalVelocity.normalized
-                : transform.forward;
+        Vector3 slideDir = horizontalVelocity.sqrMagnitude > 0.1f ? horizontalVelocity.normalized : transform.forward;
 
         bool momentumPhase = true;
 
@@ -420,13 +413,9 @@ public class CharacterMotor : MonoBehaviour
         {
             if (momentumPhase)
             {
-                Transform moveReference =
-                    isFirstPerson
-                        ? transform
-                        : Camera.main.transform;
+                Transform moveReference = isFirstPerson ? transform : Camera.main.transform;
 
-                Vector2 moveInput =
-                    M_InputManager.Instance.MoveInput;
+                Vector2 moveInput = M_InputManager.Instance.MoveInput;
 
                 Vector3 forward = moveReference.forward;
                 Vector3 right = moveReference.right;
@@ -437,26 +426,23 @@ public class CharacterMotor : MonoBehaviour
                 forward.Normalize();
                 right.Normalize();
 
-                Vector3 steeringInput =
-                    (forward * moveInput.y +
-                     right * moveInput.x).normalized;
+                Vector3 steeringInput = (forward * moveInput.y + right * moveInput.x).normalized;
 
                 if (steeringInput.magnitude > 0.1f)
                 {
-                    slideDir = Vector3.Lerp(
-                        slideDir,
-                        steeringInput,
-                        slideSteerStrength * Time.deltaTime
-                    ).normalized;
+                    slideDir = Vector3.Lerp(slideDir, steeringInput, slideSteerStrength * Time.deltaTime).normalized;
                 }
 
                 currentSpeed *= slideDecay;
 
-                velocity = slideDir * currentSpeed +
-                           Vector3.up * velocity.y;
+                velocity = slideDir * currentSpeed + Vector3.up * velocity.y;
 
-                if (jumpBufferCounter > 0f &&
-                    coyoteCounter > 0f)
+                if (controller.isGrounded)
+                {
+                    velocity.y = -25f; //slide downforce
+                }
+
+                if (jumpBufferCounter > 0f && coyoteCounter > 0f)
                 {
                     velocity = slideDir * (currentSpeed + 5f);
 

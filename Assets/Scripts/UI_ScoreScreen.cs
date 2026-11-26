@@ -1,7 +1,7 @@
 using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -91,5 +91,23 @@ public class UI_ScoreScreen : MonoBehaviour
         {
             M_PauseManager.Instance.RemoveReason(M_PauseManager.PauseReason.WinScreen);
         }
+
+        M_GameManager.Instance.OnWin -= StartRevealSequence;
     }
+
+    #region Win Screen Buttons
+    public void Button_Next()
+    {
+        M_SceneManager.Instance.LoadScene(SceneManager.GetActiveScene().buildIndex+1);
+    }
+    public void Button_Restart()
+    {
+        M_SceneManager.Instance.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    public void Button_BackToLobby()
+    {
+        M_SceneManager.Instance.LoadScene(2);
+    }
+
+    #endregion
 }

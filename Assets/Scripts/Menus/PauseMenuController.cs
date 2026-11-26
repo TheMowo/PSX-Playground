@@ -42,7 +42,7 @@ public class PauseMenuController : MonoBehaviour
     {
         M_PauseMenuManager.Instance.ClosePauseMenu();
 
-        M_SceneManager.Instance.LoadScene("Main Menu");
+        M_SceneManager.Instance.LoadScene(1);
     }
 
     public void B_ExitGame()

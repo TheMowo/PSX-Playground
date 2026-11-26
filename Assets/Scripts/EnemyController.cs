@@ -65,11 +65,9 @@ public class EnemyController : MonoBehaviour
         {
             nextPathUpdate = Time.time + pathRefreshRate;
 
-            blackboard.CurrentDestination =
-                blackboard.CurrentTarget.position;
+            blackboard.CurrentDestination = blackboard.CurrentTarget.position;
 
-            agent.SetDestination(
-                blackboard.CurrentDestination);
+            agent.SetDestination(blackboard.CurrentDestination);
         }
 
         agent.isStopped = false;

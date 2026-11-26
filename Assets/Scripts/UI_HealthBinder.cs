@@ -7,6 +7,11 @@ public class UI_HealthBinder : MonoBehaviour
 
     private void OnEnable()
     {
+        if(FindAnyObjectByType<PlayerPublicRef>().TryGetComponent<PlayerHealth>(out PlayerHealth playHP))
+        {
+            playerHealth = playHP;
+        }
+
         playerHealth.OnHealthChanged += healthUI.SetHealth;
     }
 

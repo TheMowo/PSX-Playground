@@ -208,7 +208,7 @@ public class TransitionController : MonoBehaviour
     private IEnumerator LoadSceneRoutine(int sceneBuildIndex)
     {
         // Cover current scene.
-        yield return AnimateCutoff(1f, 0f);
+        yield return AnimateCutoff(0f,1f);
 
         // Load new scene.
         if (useAsyncSceneLoading)
@@ -239,7 +239,7 @@ public class TransitionController : MonoBehaviour
         }
 
         // Reveal new scene.
-        yield return AnimateCutoff(0f, 1f);
+        yield return AnimateCutoff(1f, 0f);
 
         transitionImage.gameObject.SetActive(false);
         isLoadingScene = false;

@@ -13,7 +13,7 @@ public class ThrowActuator : MonoBehaviour
     {
         if (M_InputManager.Instance != null)
         {
-            M_InputManager.Instance.AltAttackPerformed += OnAltAttackPerformed;
+            M_InputManager.Instance.AttackPerformed += OnAttackPerformed;
         }
     }
 
@@ -21,11 +21,11 @@ public class ThrowActuator : MonoBehaviour
     {
         if (M_InputManager.Instance != null)
         {
-            M_InputManager.Instance.AltAttackPerformed -= OnAltAttackPerformed;
+            M_InputManager.Instance.AttackPerformed -= OnAttackPerformed;
         }
     }
 
-    private void OnAltAttackPerformed()
+    private void OnAttackPerformed()
     {
         if (weaponOut)
             return;

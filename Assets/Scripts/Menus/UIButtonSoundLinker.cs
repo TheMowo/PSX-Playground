@@ -4,13 +4,13 @@ using System.Collections.Generic;
 
 public class UISoundBinder : MonoBehaviour
 {
-    [Header("Include inactive objects?")]
-    [SerializeField] private bool includeInactive = false;
+    //[Header("Include inactive objects?")]
+    //[SerializeField] private bool includeInactive = false;
 
-    private List<Button> buttons = new List<Button>();
-    private List<Toggle> toggles = new List<Toggle>();
-    private List<Slider> sliders = new List<Slider>();
-    private List<Dropdown> dropdowns = new List<Dropdown>();
+    //private List<Button> buttons = new List<Button>();
+    //private List<Toggle> toggles = new List<Toggle>();
+    //private List<Slider> sliders = new List<Slider>();
+    //private List<Dropdown> dropdowns = new List<Dropdown>();
 
     //private void Awake()
     //{
