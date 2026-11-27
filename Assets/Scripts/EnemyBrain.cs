@@ -65,24 +65,31 @@ public class EnemyBrain : MonoBehaviour
             return;
         }
 
-        float distance =
-            Vector3.Distance(
-                transform.position,
-                blackboard.CurrentTarget.position);
+        float sqrDistance = (transform.position - blackboard.CurrentTarget.position).sqrMagnitude;
 
-        bool canAttack =
-            distance <= attackRange &&
-            !blackboard.AttackOnCooldown;
+        bool canAttack = sqrDistance <= attackRange * attackRange && !blackboard.AttackOnCooldown;
 
-        if (M_AttackScheduler.HasInstance)
+        if (canAttack && M_AttackScheduler.HasInstance)
         {
-            canAttack &= M_AttackScheduler.Instance.VerifyAttackSlot();
+            if (!blackboard.AttackRequested)
+            {
+                blackboard.AttackRequested = true;
+
+                M_AttackScheduler.Instance.RequestAttack(GetInstanceID());
+            }
+
+            if (M_AttackScheduler.Instance.HasAttackSlot(GetInstanceID()))
+            {
+                SetState(EnemyState.Attack);
+                return;
+            }
         }
 
-        if (canAttack)
+        if (!canAttack)
         {
-            SetState(EnemyState.Attack);
-            return;
+            blackboard.AttackRequested = false;
+
+            M_AttackScheduler.Instance.CancelRequest(GetInstanceID());
         }
 
         SetState(EnemyState.Chase);

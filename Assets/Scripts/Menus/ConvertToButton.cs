@@ -51,8 +51,7 @@ public class ConvertToButton : MonoBehaviour, IPointerEnterHandler, IPointerExit
             {
                 spawning = true;
 
-                targetVisualObject.transform.localScale = new Vector3(defaultScale.x * 1.3f * spawnStartScale, defaultScale.y * 0.7f * spawnStartScale, defaultScale.z * 1.3f * spawnStartScale
-                );
+                targetVisualObject.transform.localScale = new Vector3(defaultScale.x * 1.3f * spawnStartScale, defaultScale.y * 0.7f * spawnStartScale, defaultScale.z * 1.3f * spawnStartScale);
             }
         }
 

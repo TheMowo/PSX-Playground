@@ -13,6 +13,7 @@ public class FilthAttack : MonoBehaviour
     [SerializeField] private float lungeUpwardForce = 2f;
 
     [Header("Timing")]
+    [SerializeField] private float attackDuration = 0.3f;
     [SerializeField] private float windupTime = 0.25f;
     [SerializeField] private float recoveryTime = 0.5f;
 
@@ -86,7 +87,7 @@ public class FilthAttack : MonoBehaviour
 
         rb.linearVelocity = launchDirection * lungeForce + Vector3.up * lungeUpwardForce;
 
-        yield return new WaitForSeconds(0.15f);
+        yield return new WaitForSeconds(attackDuration);
 
         attackHitbox.SetActive(false);
 

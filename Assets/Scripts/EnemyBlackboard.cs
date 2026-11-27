@@ -14,6 +14,7 @@ public class EnemyBlackboard : MonoBehaviour
     public bool AttackOnCooldown;
     public bool WantsToAttack;
     public bool HasDealtAttackDamage;
+    public bool AttackRequested;
 
     public bool IsAlive = true;
 

@@ -35,7 +35,9 @@ public class FilthAttackHitbox : MonoBehaviour
 
         DamageType damageType = DamageType.Enemy;
 
-        DamageInfo damageInfo = new DamageInfo(999999, damageType, gameObject);
+        DamageInfo damageInfo = new DamageInfo(damage, damageType, gameObject);
+
+        damageable.TakeDamage(damageInfo);
 
         blackboard.HasDealtAttackDamage = true;
 

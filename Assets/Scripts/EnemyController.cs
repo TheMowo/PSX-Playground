@@ -3,9 +3,15 @@ using UnityEngine.AI;
 
 public class EnemyController : MonoBehaviour
 {
+    [Header("Agent Settings")]
+    [SerializeField] private float agentSpeed = 8f;
+    [SerializeField] private float agentAcceleration = 120f;
+    [SerializeField] private float agentAngularSpeed = 720f;
+    [SerializeField] private float agentStoppingDistance = 6f;
+
     [Header("Navigation")]
     [SerializeField] private float pathRefreshRate = 0.15f;
-    [SerializeField] private float stoppingDistance = 4f;
+    
 
     private EnemyBrain brain;
     private EnemyBlackboard blackboard;
@@ -44,10 +50,10 @@ public class EnemyController : MonoBehaviour
 
     private void SetupAgent()
     {
-        agent.speed = 8f;
-        agent.acceleration = 40f;
-        agent.angularSpeed = 720f;
-        agent.stoppingDistance = stoppingDistance;
+        agent.speed = agentSpeed;
+        agent.acceleration = agentAcceleration;
+        agent.angularSpeed = agentAngularSpeed;
+        agent.stoppingDistance = agentStoppingDistance;
         agent.autoTraverseOffMeshLink = true;
     }
 

@@ -234,7 +234,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 10
+  m_Speed: 30
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -280,7 +280,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b3f92432a7855a4a99bf67caa97112c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  attackRange: 8
+  attackRange: 6
   debugStateText: {fileID: 5769693973977886089}
 --- !u!114 &5767035961344692056
 MonoBehaviour:
@@ -294,8 +294,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9046c89e458c3fe41b3366ff5ed9e5a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
+  agentSpeed: 20
+  agentAcceleration: 120
+  agentAngularSpeed: 720
+  agentStoppingDistance: 7
   pathRefreshRate: 0.15
-  stoppingDistance: 6
 --- !u!114 &4493831605904103417
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -323,10 +326,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2183487004e709949a0ded6d15eba945, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  attackCooldown: 1
+  attackCooldown: 0.5
   attackHitbox: {fileID: 2930458475874247765}
   lungeForce: 20
   lungeUpwardForce: 3
+  attackDuration: 0.3
   windupTime: 0.1
   recoveryTime: 0.35
 --- !u!1 &1817569752636672657
