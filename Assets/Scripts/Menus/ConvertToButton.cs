@@ -1,20 +1,13 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
-[RequireComponent(typeof(Collider))]
-public class ConvertToButton : MonoBehaviour
+public class ConvertToButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler, ISelectHandler, IDeselectHandler
 {
-    [Header("Navigation")]
-    public ConvertToButton up;
-    public ConvertToButton down;
-    public ConvertToButton left;
-    public ConvertToButton right;
+    [Header("Target Visual")]
+    [SerializeField] private GameObject targetVisualObject;
 
-    [Header("Button Events")]
-    [SerializeField] private UnityEvent onClick;
-
-    [Header("Button Colors")]
-    [SerializeField] private GameObject buttonVisualObject;
+    [Header("Colors")]
     [SerializeField] private string normalHex = "#808080";
     [SerializeField] private string hoverHex = "#FFFFFF";
     [SerializeField] private string pressedHex = "#00FF00";
@@ -31,37 +24,34 @@ public class ConvertToButton : MonoBehaviour
     [SerializeField] private float spawnDuration = 0.35f;
     [SerializeField] private float spawnStartScale = 0.5f;
 
+    private Renderer cachedRenderer;
+
     private Color normalColor;
     private Color hoverColor;
     private Color pressedColor;
-
-    private Renderer cachedRenderer;
 
     private Vector3 defaultScale;
 
     private bool animateHover;
     private float hoverWeight;
 
-    private float spawnTimer;
     private bool spawning;
+    private float spawnTimer;
 
     public bool IsHovered { get; private set; }
 
     private void Awake()
     {
-        if (buttonVisualObject != null)
+        if (targetVisualObject != null)
         {
-            cachedRenderer = buttonVisualObject.GetComponent<Renderer>();
-            defaultScale = buttonVisualObject.transform.localScale;
+            cachedRenderer = targetVisualObject.GetComponent<Renderer>();
+            defaultScale = targetVisualObject.transform.localScale;
 
             if (playSpawnAnimation)
             {
                 spawning = true;
 
-                buttonVisualObject.transform.localScale = new Vector3(
-                    defaultScale.x * 1.3f * spawnStartScale,
-                    defaultScale.y * 0.7f * spawnStartScale,
-                    defaultScale.z * 1.3f * spawnStartScale
+                targetVisualObject.transform.localScale = new Vector3(defaultScale.x * 1.3f * spawnStartScale, defaultScale.y * 0.7f * spawnStartScale, defaultScale.z * 1.3f * spawnStartScale
                 );
             }
         }
@@ -75,10 +65,10 @@ public class ConvertToButton : MonoBehaviour
 
     private void Update()
     {
-        if (buttonVisualObject == null)
+        if (targetVisualObject == null)
             return;
 
-        Transform visual = buttonVisualObject.transform;
+        Transform visual = targetVisualObject.transform;
 
         hoverWeight = Mathf.MoveTowards(
             hoverWeight,
@@ -95,19 +85,11 @@ public class ConvertToButton : MonoBehaviour
             float widthScale = 1f + hoverScaleAmount * pulse;
             float heightScale = 1f - hoverScaleAmount * pulse;
 
-            Vector3 hoverScale = new Vector3(
-                defaultScale.x * widthScale,
-                defaultScale.y * heightScale,
-                defaultScale.z * widthScale
-            );
+            Vector3 hoverScale = new Vector3(defaultScale.x * widthScale, defaultScale.y * heightScale, defaultScale.z * widthScale);
 
             hoverScale *= hoverPopScale;
 
-            targetScale = Vector3.Lerp(
-                defaultScale,
-                hoverScale,
-                hoverWeight
-            );
+            targetScale = Vector3.Lerp(defaultScale, hoverScale, hoverWeight);
         }
 
         if (spawning)
@@ -115,24 +97,14 @@ public class ConvertToButton : MonoBehaviour
             spawnTimer += Time.unscaledDeltaTime;
 
             float t = Mathf.Clamp01(spawnTimer / spawnDuration);
-
             float easedT = 1f - Mathf.Pow(1f - t, 3f);
 
-            Vector3 spawnScale = new Vector3(
-                defaultScale.x * 1.3f * spawnStartScale,
-                defaultScale.y * 0.7f * spawnStartScale,
-                defaultScale.z * 1.3f * spawnStartScale
+            Vector3 spawnScale = new Vector3(defaultScale.x * 1.3f * spawnStartScale, defaultScale.y * 0.7f * spawnStartScale, defaultScale.z * 1.3f * spawnStartScale
             );
 
             float overshoot = Mathf.Sin(easedT * Mathf.PI) * 0.15f;
 
-            Vector3 spawnTarget = Vector3.Lerp(
-                spawnScale,
-                defaultScale * (1f + overshoot),
-                easedT
-            );
-
-            visual.localScale = spawnTarget;
+            visual.localScale = Vector3.Lerp(spawnScale, defaultScale * (1f + overshoot), easedT);
 
             if (t >= 1f)
             {
@@ -143,11 +115,37 @@ public class ConvertToButton : MonoBehaviour
             return;
         }
 
-        visual.localScale = Vector3.Lerp(
-            visual.localScale,
-            targetScale,
-            Time.unscaledDeltaTime * returnSpeed
-        );
+        visual.localScale = Vector3.Lerp(visual.localScale, targetScale, Time.unscaledDeltaTime * returnSpeed);
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        HandleSelect();
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        HandleDeselect();
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        HandlePress();
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        HandleRelease();
+    }
+
+    public void OnSelect(BaseEventData eventData)
+    {
+        HandleSelect();
+    }
+
+    public void OnDeselect(BaseEventData eventData)
+    {
+        HandleDeselect();
     }
 
     public void HandleSelect()
@@ -159,7 +157,9 @@ public class ConvertToButton : MonoBehaviour
         animateHover = true;
 
         SetColor(hoverColor);
-        M_AudioManager.Instance.Play_UI_ButtonEnter();
+
+        if (M_AudioManager.Instance != null)
+            M_AudioManager.Instance.Play_UI_ButtonEnter();
     }
 
     public void HandleDeselect()
@@ -171,20 +171,22 @@ public class ConvertToButton : MonoBehaviour
         animateHover = false;
 
         SetColor(normalColor);
-        M_AudioManager.Instance.Play_UI_ButtonExit();
+
+        if (M_AudioManager.Instance != null)
+            M_AudioManager.Instance.Play_UI_ButtonExit();
     }
 
     public void HandlePress()
     {
         SetColor(pressedColor);
-        onClick?.Invoke();
-        M_AudioManager.Instance.Play_UI_ButtonConfirm();
+
+        if (M_AudioManager.Instance != null)
+            M_AudioManager.Instance.Play_UI_ButtonConfirm();
     }
 
     public void HandleRelease()
     {
         SetColor(IsHovered ? hoverColor : normalColor);
-        M_AudioManager.Instance.Play_UI_ButtonExit();
     }
 
     private void SetColor(Color color)

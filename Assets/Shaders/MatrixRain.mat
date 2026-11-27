@@ -34,8 +34,14 @@ Material:
     m_Ints: []
     m_Floats:
     - _Brightness: 6
+    - _ColorMask: 15
     - _GridSize: 50
-    - _Speed: 0.2
+    - _Speed: 0.67
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
     - _TrailLength: 30
     m_Colors:
     - _Tint: {r: 0.10135279, g: 0.24528301, b: 0.10135279, a: 1}

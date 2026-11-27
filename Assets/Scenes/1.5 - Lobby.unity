@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: bc1b30fdd3d0beb46ada997d8fe091e6, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 832465fdf8ad69b449d472b8b5b68540, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: deb4b334407fd5c4595f4ec2192edcb9, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -9393,6 +9393,48 @@ MonoBehaviour:
       Data3: -371975032
       Data4: -1711578792
     Path: event:/Dialogue
+  uiButtonEnter:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  uiButtonConfirm:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  uiButtonExit:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  ostMainMenu:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  ostGameplay:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  ostWinScreen:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!4 &407152913
 Transform:
   m_ObjectHideFlags: 0
@@ -12937,7 +12979,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 496803064}
   toggleTransition: 1
   graphic: {fileID: 0}

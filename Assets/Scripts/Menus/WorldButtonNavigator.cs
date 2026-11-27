@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class WorldButtonNavigator : Singleton<WorldButtonNavigator>
@@ -12,235 +13,83 @@ public class WorldButtonNavigator : Singleton<WorldButtonNavigator>
     [Header("Starting Selection")]
     [SerializeField] private ConvertToButton startingButton;
 
-    [Header("Input Actions")]
-    [SerializeField] private InputActionReference navigateAction;
-    [SerializeField] private InputActionReference submitAction;
-
-    [Header("Navigation")]
-    [SerializeField] private float navigationDeadzone = 0.5f;
-
-    [Header("Mouse")]
-    [SerializeField] private LayerMask buttonLayer = ~0;
-
-    private ConvertToButton currentButton;
-    private ConvertToButton pressedButton;
-
     private InputMode currentMode = InputMode.Mouse;
-
-    private bool navigationReleased = true;
-
-    private void OnEnable()
-    {
-        if (navigateAction != null)
-            navigateAction.action.Enable();
-
-        if (submitAction != null)
-            submitAction.action.Enable();
-
-        if (startingButton != null)
-            SelectButton(startingButton);
-    }
-
-    private void OnDisable()
-    {
-        if (navigateAction != null)
-            navigateAction.action.Disable();
-
-        if (submitAction != null)
-            submitAction.action.Disable();
-    }
 
     private void Update()
     {
         DetectInputMode();
 
-        if (currentMode == InputMode.Mouse)
-        {
-            HandleMouse();
-        }
-        else
-        {
-            HandleNavigation();
-            HandleSubmit();
-        }
+        if (currentMode == InputMode.Navigation)
+            EnsureSelectionExists();
     }
-
-    // ---------------------------------
-    // INPUT DETECTION
-    // ---------------------------------
 
     private void DetectInputMode()
     {
-        // Mouse activity
         if (Mouse.current != null)
         {
-            if (Mouse.current.delta.ReadValue().sqrMagnitude > 0.1f ||
+            if (Mouse.current.delta.ReadValue().sqrMagnitude > 0.01f ||
                 Mouse.current.leftButton.wasPressedThisFrame)
             {
                 currentMode = InputMode.Mouse;
             }
         }
 
-        // Keyboard activity
         if (Keyboard.current != null &&
             Keyboard.current.anyKey.wasPressedThisFrame)
         {
             currentMode = InputMode.Navigation;
         }
 
-        // Controller activity
         if (Gamepad.current != null)
         {
             Gamepad pad = Gamepad.current;
 
-            if (pad.leftStick.ReadValue().sqrMagnitude > 0.1f ||
-                pad.dpad.ReadValue().sqrMagnitude > 0.1f ||
+            if (pad.leftStick.ReadValue().sqrMagnitude > 0.01f ||
+                pad.dpad.ReadValue().sqrMagnitude > 0.01f ||
                 pad.buttonSouth.wasPressedThisFrame ||
                 pad.buttonEast.wasPressedThisFrame ||
-                pad.buttonWest.wasPressedThisFrame ||
                 pad.buttonNorth.wasPressedThisFrame ||
-                pad.startButton.wasPressedThisFrame)
+                pad.buttonWest.wasPressedThisFrame)
             {
                 currentMode = InputMode.Navigation;
             }
         }
     }
 
-    // ---------------------------------
-    // MOUSE
-    // ---------------------------------
-
-    private void HandleMouse()
+    private void EnsureSelectionExists()
     {
-        if (Mouse.current == null || M_MenuCam.Instance == null)
+        if (EventSystem.current == null)
             return;
 
-        Vector2 pointerPosition = Mouse.current.position.ReadValue();
-
-        Ray ray = M_MenuCam.Instance.GetActiveCameraRay(
-            pointerPosition,
-            null
-        );
-
-        ConvertToButton hoveredButton = null;
-
-        if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Infinity,
-            buttonLayer))
-        {
-            hoveredButton =
-                hit.collider.GetComponentInParent<ConvertToButton>();
-        }
-
-        if (hoveredButton != null)
-        {
-            SelectButton(hoveredButton);
-        }
-
-        // Only press the button under the mouse.
-        if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            if (hoveredButton != null)
-            {
-                SelectButton(hoveredButton);
-
-                pressedButton = hoveredButton;
-                pressedButton.HandlePress();
-            }
-            else
-            {
-                pressedButton = null;
-            }
-        }
-
-        if (Mouse.current.leftButton.wasReleasedThisFrame)
-        {
-            pressedButton?.HandleRelease();
-            pressedButton = null;
-        }
+        if (EventSystem.current.currentSelectedGameObject == null)
+            SelectStartingButton();
     }
 
-    // ---------------------------------
-    // KEYBOARD / CONTROLLER NAVIGATION
-    // ---------------------------------
-
-    private void HandleNavigation()
+    public void SelectStartingButton()
     {
-        if (navigateAction == null || currentButton == null)
+        if (EventSystem.current == null || startingButton == null)
             return;
 
-        Vector2 input =
-            navigateAction.action.ReadValue<Vector2>();
-
-        if (!navigationReleased)
-        {
-            if (input.magnitude < 0.2f)
-                navigationReleased = true;
-
-            return;
-        }
-
-        ConvertToButton target = null;
-
-        if (input.y > navigationDeadzone)
-            target = currentButton.up;
-
-        else if (input.y < -navigationDeadzone)
-            target = currentButton.down;
-
-        else if (input.x > navigationDeadzone)
-            target = currentButton.right;
-
-        else if (input.x < -navigationDeadzone)
-            target = currentButton.left;
-
-        if (target != null)
-        {
-            SelectButton(target);
-            navigationReleased = false;
-        }
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(startingButton.gameObject);
     }
 
-    // ---------------------------------
-    // SUBMIT
-    // ---------------------------------
-
-    private void HandleSubmit()
+    public void SetStartingButton(ConvertToButton button)
     {
-        if (currentButton == null || submitAction == null)
-            return;
-
-        if (submitAction.action.WasPressedThisFrame())
-        {
-            pressedButton = currentButton;
-            pressedButton.HandlePress();
-        }
-
-        if (submitAction.action.WasReleasedThisFrame())
-        {
-            pressedButton?.HandleRelease();
-            pressedButton = null;
-        }
-    }
-
-    // ---------------------------------
-    // SELECTION
-    // ---------------------------------
-
-    public void SelectButton(ConvertToButton button)
-    {
-        if (button == null || button == currentButton)
-            return;
-
-        currentButton?.HandleDeselect();
-
-        currentButton = button;
-
-        currentButton.HandleSelect();
+        startingButton = button;
     }
 
     public ConvertToButton GetCurrentSelection()
     {
-        return currentButton;
+        if (EventSystem.current == null)
+            return null;
+
+        GameObject selected = EventSystem.current.currentSelectedGameObject;
+
+        if (selected == null)
+            return null;
+
+        return selected.GetComponent<ConvertToButton>();
     }
 
     public InputMode GetCurrentInputMode()
