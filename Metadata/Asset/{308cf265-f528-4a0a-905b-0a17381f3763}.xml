@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EncodableAsset" id="{308cf265-f528-4a0a-905b-0a17381f3763}">
+		<property name="assetPath">
+			<value>BFXR/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{85ad9a0b-0e77-4f3d-b9f8-4348858eeac7}</destination>
+		</relationship>
+	</object>
+</objects>

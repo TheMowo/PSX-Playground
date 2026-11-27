@@ -109,7 +109,7 @@
 			<value>3</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{f988e0c9-bf2e-4108-a409-6da3ef993584}</destination>
+			<destination>{adc5b5b6-3f7f-42e0-be10-957069284144}</destination>
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{0ff8158a-3e18-46bd-b5a9-b3c52d601e0c}">
@@ -120,7 +120,7 @@
 			<value>-5.5</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{36cd1d1b-3401-4335-b11c-f9892fd6cd9e}</destination>
+			<destination>{590f772c-240c-4ec9-a76d-3330ac871f1c}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{87768b29-2c71-4021-9862-0ae406a11b47}" />

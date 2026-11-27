@@ -5,10 +5,11 @@ public class FirstPersonCamera : MonoBehaviour
     public static FirstPersonCamera Instance;
 
     private float mouseSensitivity = 100f;
+
     public Transform playerBody;
 
     private float xRotation;
-    private bool cameraLocked = true;
+    private bool lookInputEnabled = true;
 
     private void Awake()
     {
@@ -18,9 +19,6 @@ public class FirstPersonCamera : MonoBehaviour
     private void Start()
     {
         CharacterMotor.Instance.isFirstPerson = true;
-
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
     }
 
     private void OnEnable()
@@ -28,13 +26,9 @@ public class FirstPersonCamera : MonoBehaviour
         M_PauseManager.PauseStateChanged += HandlePauseStateChanged;
 
         if (M_PauseManager.Instance != null && M_PauseManager.Instance.IsPaused)
-        {
-            FixCamera();
-        }
+            DisableLookInput();
         else
-        {
-            UnlockCamera();
-        }
+            EnableLookInput();
     }
 
     private void OnDisable()
@@ -47,15 +41,7 @@ public class FirstPersonCamera : MonoBehaviour
 
     private void Update()
     {
-        //if (Input.GetKeyDown(KeyCode.L))
-        //{
-        //    if (cameraLocked)
-        //        UnlockCamera();
-        //    else
-        //        FixCamera();
-        //}
-
-        if (cameraLocked)
+        if (!lookInputEnabled)
             return;
 
         if (M_InputManager.Instance == null)
@@ -78,18 +64,18 @@ public class FirstPersonCamera : MonoBehaviour
     private void HandlePauseStateChanged(bool paused)
     {
         if (paused)
-            FixCamera();
+            DisableLookInput();
         else
-            UnlockCamera();
+            EnableLookInput();
     }
 
-    public void FixCamera()
+    public void DisableLookInput()
     {
-        cameraLocked = true;
+        lookInputEnabled = false;
     }
 
-    public void UnlockCamera()
+    public void EnableLookInput()
     {
-        cameraLocked = false;
+        lookInputEnabled = true;
     }
 }

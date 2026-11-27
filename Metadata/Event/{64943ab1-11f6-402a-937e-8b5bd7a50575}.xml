@@ -117,12 +117,12 @@
 			<destination>{9bd5bd53-6f48-4820-8593-29ad58b73ab3}</destination>
 		</relationship>
 		<relationship name="audioFile">
-			<destination>{9557942c-a0b4-430e-a405-e943d0fbd47a}</destination>
+			<destination>{ecb64f5d-da64-40cc-aa1b-cf375043d86e}</destination>
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{17f1896c-a759-47de-bfbd-71d9cb09c37b}">
 		<relationship name="audioFile">
-			<destination>{64d5926c-7f31-47b1-b517-98435940dc06}</destination>
+			<destination>{8b238659-4120-4121-a305-a0fa4bb749a9}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{6b3645e6-3dc8-4012-bdee-32006a5a9828}" />

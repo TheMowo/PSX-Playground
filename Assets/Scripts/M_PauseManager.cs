@@ -82,6 +82,7 @@ public sealed class M_PauseManager : Singleton<M_PauseManager>
         if (Instance == this)
         {
             Time.timeScale = 1f;
+            PauseStateChanged = null;
         }
     }
 }

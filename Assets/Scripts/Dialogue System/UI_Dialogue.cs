@@ -158,7 +158,7 @@ public class UI_Dialogue : Singleton<UI_Dialogue>
                     break;
             }
 
-            M_AudioManager.Instance.PlayTypewriterClack();
+            M_AudioManager.Instance.Play_UI_TypewriterClack();
 
             yield return new WaitForSecondsRealtime(waitTime);
         }

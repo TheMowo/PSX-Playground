@@ -14,7 +14,16 @@ public class M_AudioManager : Singleton<M_AudioManager>
     [SerializeField] private EventReference playerDamageEvent;
     [SerializeField] private EventReference playerDeathEvent;
 
+    [Header("User Interface")]
     [SerializeField] private EventReference uiTypewriterSound;
+    [SerializeField] private EventReference uiButtonEnter;
+    [SerializeField] private EventReference uiButtonConfirm;
+    [SerializeField] private EventReference uiButtonExit;
+
+    [Header("Music")]
+    [SerializeField] private EventReference ostMainMenu;
+    [SerializeField] private EventReference ostGameplay;
+    [SerializeField] private EventReference ostWinScreen;
 
     #endregion
 
@@ -35,34 +44,49 @@ public class M_AudioManager : Singleton<M_AudioManager>
         instance.release();
     }
 
-    public void PlayPlayerJump(GameObject player)
+    public void Play_Player_Jump(GameObject player)
     {
         PlayAttachedOneShot(playerJumpEvent, player);
     }
 
-    public void PlayPlayerLand(GameObject player)
+    public void Play_Player_Land(GameObject player)
     {
         PlayAttachedOneShot(playerLandEvent, player);
     }
 
-    public void PlayPlayerDash(GameObject player)
+    public void Play_Player_Dash(GameObject player)
     {
         PlayAttachedOneShot(playerDashEvent, player);
     }
 
-    public void PlayPlayerDamage(GameObject player)
+    public void Play_Player_Damage(GameObject player)
     {
         PlayAttachedOneShot(playerDamageEvent, player);
     }
 
-    public void PlayPlayerDeath(GameObject player)
+    public void Play_Player_Death(GameObject player)
     {
         PlayAttachedOneShot(playerDeathEvent, player);
     }
 
-    public void PlayTypewriterClack()
+    public void Play_UI_TypewriterClack()
     {
         PlayGenericOneShot(uiTypewriterSound);
+    }
+
+    public void Play_UI_ButtonEnter()
+    {
+        PlayGenericOneShot(uiButtonEnter);
+    }
+
+    public void Play_UI_ButtonConfirm()
+    {
+        PlayGenericOneShot(uiButtonConfirm);
+    }
+
+    public void Play_UI_ButtonExit()
+    {
+        PlayGenericOneShot(uiButtonExit);
     }
 
     #endregion

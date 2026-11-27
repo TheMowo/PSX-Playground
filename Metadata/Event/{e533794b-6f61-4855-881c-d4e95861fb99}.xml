@@ -8,7 +8,7 @@
 			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{800eb47c-b67f-4828-8caf-449f5aa00ce3}</destination>
+			<destination>{52a64f97-660e-40f3-97fe-c27494ad73ea}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{ef9d2b75-887b-4d02-912a-22f1c99f87c2}</destination>
@@ -115,6 +115,7 @@
 	</object>
 	<object class="MixerBusPanner" id="{7ad89d1e-c5c2-4eb7-bda9-e9451c87e290}" />
 	<object class="MultiSound" id="{dcbdef94-173a-409e-807f-1f3e50a01972}">
+		<property name="name" />
 		<relationship name="sounds">
 			<destination>{337ebf6f-b346-4df6-ae2f-175a9e1754f3}</destination>
 			<destination>{8a57a120-8130-4613-89a4-2b04b1c2da4a}</destination>
@@ -127,27 +128,27 @@
 	<object class="MixerBusFader" id="{e9a32257-7f35-40dd-9045-29b44a48ba2a}" />
 	<object class="SingleSound" id="{337ebf6f-b346-4df6-ae2f-175a9e1754f3}">
 		<relationship name="audioFile">
-			<destination>{ae0b1e54-2fb6-4d5d-a559-15a7f4dbe3af}</destination>
+			<destination>{9781d3a2-b5c3-4a13-9f23-3808a3c3f018}</destination>
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{8a57a120-8130-4613-89a4-2b04b1c2da4a}">
 		<relationship name="audioFile">
-			<destination>{43d01cdc-2a0c-4446-8c64-c6fe877e3247}</destination>
+			<destination>{0dc2acd5-dbad-4790-a9e4-8599432a9173}</destination>
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{a8e03881-442d-483d-aa3a-500223862990}">
 		<relationship name="audioFile">
-			<destination>{0e43b3ea-2a98-41b0-a22a-a73b990c4410}</destination>
+			<destination>{1769f379-6ada-4cbe-bdf7-a5ac2c1af893}</destination>
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{611a9673-11f7-42dd-86e1-a301aa4bb5cb}">
 		<relationship name="audioFile">
-			<destination>{9ac37d2f-cc5e-456d-bffb-58b5cf47dceb}</destination>
+			<destination>{66314028-8acb-4922-b021-3d3a54b2ccae}</destination>
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{57735a74-79be-444a-9c55-d3886d09a7e2}">
 		<relationship name="audioFile">
-			<destination>{3831136a-9ef9-41f5-a2cd-684a9fb8e494}</destination>
+			<destination>{f86454ce-7114-42e2-8f79-bd86ca59dc19}</destination>
 		</relationship>
 	</object>
 </objects>

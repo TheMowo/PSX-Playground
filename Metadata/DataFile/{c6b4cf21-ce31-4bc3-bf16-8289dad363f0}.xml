@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="DataFile" id="{c6b4cf21-ce31-4bc3-bf16-8289dad363f0}">
+		<property name="assetPath">
+			<value>Audio/UI/Typewriter/typewriter_00_001.wav.meta</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{85ad9a0b-0e77-4f3d-b9f8-4348858eeac7}</destination>
+		</relationship>
+	</object>
+</objects>

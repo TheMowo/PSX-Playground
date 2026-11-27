@@ -42,6 +42,9 @@ public class UI_ScoreScreen : MonoBehaviour
 
     private void StartRevealSequence()
     {
+        Debug.Log($"Visible={Cursor.visible}");
+        Debug.Log($"LockState={Cursor.lockState}");
+
         GameResults results = M_GameManager.Instance.FinalResults;
 
         UpdateWinScreenData(
@@ -57,7 +60,7 @@ public class UI_ScoreScreen : MonoBehaviour
     {
         M_PauseManager.Instance.AddReason(M_PauseManager.PauseReason.WinScreen);
         winScreen.SetActive(true);
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSecondsRealtime(0.5f);
         StartCoroutine(RevealSequence());
     }
 

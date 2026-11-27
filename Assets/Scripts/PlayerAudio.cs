@@ -57,7 +57,7 @@ public class PlayerAudio : MonoBehaviour
         bool grounded = controller.isGrounded;
 
         if (!wasGrounded && grounded)
-            M_AudioManager.Instance.PlayPlayerLand(gameObject);
+            M_AudioManager.Instance.Play_Player_Land(gameObject);
 
         wasGrounded = grounded;
     }
@@ -93,21 +93,21 @@ public class PlayerAudio : MonoBehaviour
 
     public void PlayJump()
     {
-        M_AudioManager.Instance.PlayPlayerJump(gameObject);
+        M_AudioManager.Instance.Play_Player_Jump(gameObject);
     }
 
     public void PlayDash()
     {
-        M_AudioManager.Instance.PlayPlayerDash(gameObject);
+        M_AudioManager.Instance.Play_Player_Dash(gameObject);
     }
 
     public void PlayDamage()
     {
-        M_AudioManager.Instance.PlayPlayerDamage(gameObject);
+        M_AudioManager.Instance.Play_Player_Damage(gameObject);
     }
 
     public void PlayDeath()
     {
-        M_AudioManager.Instance.PlayPlayerDeath(gameObject);
+        M_AudioManager.Instance.Play_Player_Death(gameObject);
     }
 }
