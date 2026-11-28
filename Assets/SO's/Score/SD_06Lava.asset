@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: SD_06Lava
   m_EditorClassIdentifier: Assembly-CSharp::ScoreDefinition
   <Id>k__BackingField: 5
-  <BaseValue>k__BackingField: 500
+  <BaseValue>k__BackingField: 2000
   <DisplayName>k__BackingField: BURNED
   <PopupColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}

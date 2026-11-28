@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: SD_10CoreSend
   m_EditorClassIdentifier: Assembly-CSharp::ScoreDefinition
   <Id>k__BackingField: 9
-  <BaseValue>k__BackingField: 200
+  <BaseValue>k__BackingField: 3000
   <DisplayName>k__BackingField: CORE DELIVERED
   <PopupColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}

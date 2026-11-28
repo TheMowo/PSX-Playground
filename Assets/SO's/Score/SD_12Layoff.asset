@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: SD_12Layoff
   m_EditorClassIdentifier: Assembly-CSharp::ScoreDefinition
   <Id>k__BackingField: 12
-  <BaseValue>k__BackingField: 400
+  <BaseValue>k__BackingField: 5000
   <DisplayName>k__BackingField: LAYOFFS
   <PopupColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
