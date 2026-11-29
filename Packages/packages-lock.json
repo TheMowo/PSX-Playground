@@ -1,5 +1,27 @@
 {
   "dependencies": {
+    "com.overdrive.shared": {
+      "version": "file:../OverdrivePackageCache/com.overdrive.shared.tgz",
+      "depth": 0,
+      "source": "local-tarball",
+      "dependencies": {}
+    },
+    "com.overdrive.todo": {
+      "version": "file:../OverdrivePackageCache/com.overdrive.todo.tgz",
+      "depth": 0,
+      "source": "local-tarball",
+      "dependencies": {
+        "com.overdrive.shared": "1.0.6"
+      }
+    },
+    "com.overdrive.toolset-manager": {
+      "version": "file:../OverdrivePackageCache/com.overdrive.toolset-manager.tgz",
+      "depth": 0,
+      "source": "local-tarball",
+      "dependencies": {
+        "com.overdrive.shared": "1.9.1"
+      }
+    },
     "com.unity.2d.aseprite": {
       "version": "3.0.1",
       "depth": 0,

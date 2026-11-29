@@ -27,7 +27,7 @@ public class M_CursorManager : Singleton<M_CursorManager>
 
     public void LockCursor()
     {
-        if (SceneManager.GetActiveScene().buildIndex == 1)
+        if (SceneManager.GetActiveScene().buildIndex == 1 || SceneManager.GetActiveScene().buildIndex == 5)
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;

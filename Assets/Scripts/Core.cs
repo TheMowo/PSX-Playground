@@ -3,6 +3,8 @@ using UnityEngine;
 
 public sealed class Core : MonoBehaviour
 {
+    [SerializeField] GameObject LockObject;
+ 
     [Header("Idle Animation")]
     [SerializeField] private float bobHeight = 0.2f;
     [SerializeField] private float bobSpeed = 1.5f;
@@ -25,6 +27,10 @@ public sealed class Core : MonoBehaviour
 
     [Tooltip("Rotation applied during the expand phase. Collapse rotates in the opposite direction.")]
     [SerializeField] private float expandRotationDegrees = 45f;
+
+    private bool isLocked;
+    public bool IsLocked => isLocked;
+
 
     private bool isRegistered;
     private bool isCollecting;
@@ -57,6 +63,22 @@ public sealed class Core : MonoBehaviour
     private void OnDestroy()
     {
         Unregister();
+    }
+
+    public void SetLocked(bool locked)
+    {
+        isLocked = locked;
+
+        if (locked)
+        {
+            LockObject.SetActive(true);
+        }
+        else
+        {
+            LockObject.SetActive(false);
+            // PLAY SOUND HERE
+            M_AudioManager.Instance.Play_Core_Unlock();
+        }
     }
 
     private void AnimateIdle()
@@ -103,6 +125,15 @@ public sealed class Core : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (!other.TryGetComponent<PlayerPublicRef>(out PlayerPublicRef _))
+            return;
+
+        if (isLocked)
+        {
+            M_AudioManager.Instance.Play_Core_Invalid();
+            return;
+        }
+
         if (isCollecting)
             return;
 
@@ -120,6 +151,8 @@ public sealed class Core : MonoBehaviour
             cachedCollider.enabled = false;
 
         M_GameManager.Instance.CoreCollected(this);
+
+        M_AudioManager.Instance.Play_Core_Collected();
 
         yield return new WaitForSeconds(collectPause);
 

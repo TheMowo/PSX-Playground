@@ -98,6 +98,7 @@
 		</relationship>
 	</object>
 	<object class="MultiSound" id="{71a383de-7e38-4363-90ee-b8b1880e3aad}">
+		<property name="name" />
 		<property name="pitch">
 			<value>-0.300000012</value>
 		</property>

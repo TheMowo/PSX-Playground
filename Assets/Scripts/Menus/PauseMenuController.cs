@@ -12,25 +12,25 @@ public class PauseMenuController : MonoBehaviour
 
     private void OnEnable()
     {
-        animator.Play("Open");
+        animator?.Play("Open");
     }
 
     public void B_ResumeButton()
     {
-        animator.Play("Close");
+        animator?.Play("Close");
     }
 
     // Animation Event
     public void ClosePauseMenu()
     {
-        M_PauseMenuManager.Instance.ClosePauseMenu();
+        M_PauseMenuManager.Instance?.ClosePauseMenu();
     }
 
     public void B_RestartButton()
     {
-        M_PauseMenuManager.Instance.ClosePauseMenu();
+        M_PauseMenuManager.Instance?.ClosePauseMenu();
 
-        M_SceneManager.Instance.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        M_SceneManager.Instance?.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void B_OptionsButton()
@@ -40,9 +40,9 @@ public class PauseMenuController : MonoBehaviour
 
     public void B_BackToMenuButton()
     {
-        M_PauseMenuManager.Instance.ClosePauseMenu();
+        M_PauseMenuManager.Instance?.ClosePauseMenu();
 
-        M_SceneManager.Instance.LoadScene(1);
+        M_SceneManager.Instance?.LoadScene(1);
     }
 
     public void B_ExitGame()

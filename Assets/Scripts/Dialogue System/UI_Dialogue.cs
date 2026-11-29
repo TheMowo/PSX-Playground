@@ -54,7 +54,7 @@ public class UI_Dialogue : Singleton<UI_Dialogue>
 
     private void Start()
     {
-        M_InputManager.Instance.SubmitPerformed += OnSubmitPressed;
+        M_InputManager.Instance.InteractPerformed += OnInteractPressed;
         M_InputManager.Instance.CancelPerformed += OnCancelPressed;
     }
 
@@ -63,7 +63,7 @@ public class UI_Dialogue : Singleton<UI_Dialogue>
         if (!M_InputManager.HasInstance)
             return;
 
-        M_InputManager.Instance.SubmitPerformed -= OnSubmitPressed;
+        M_InputManager.Instance.InteractPerformed -= OnInteractPressed;
         M_InputManager.Instance.CancelPerformed -= OnCancelPressed;
     }
 
@@ -189,7 +189,7 @@ public class UI_Dialogue : Singleton<UI_Dialogue>
         isTyping = false;
     }
 
-    private void OnSubmitPressed()
+    private void OnInteractPressed()
     {
         if (!M_DialogueManager.Instance.IsDialogueOpen)
             return;

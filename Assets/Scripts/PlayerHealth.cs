@@ -17,6 +17,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     public event Action<float, float> OnHealthChanged;
     public event Action OnDeath;
 
+    private bool godMode = false;
+
     private void Awake()
     {
         CurrentHealth =
@@ -35,7 +37,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     public void TakeDamage(DamageInfo damageInfo)
     {
+        if (godMode) 
+            return;
+
         if (IsDead)
+            return;
+
+        if (CharacterMotor.Instance.IsInvincible && !(damageInfo.DamageType == DamageType.Void || damageInfo.DamageType == DamageType.Lava || damageInfo.DamageType == DamageType.Spike))
             return;
 
         CurrentHealth = Mathf.Max(0f, CurrentHealth - damageInfo.Damage);
@@ -157,4 +165,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     //    Debug.Log($"Respawning to {checkpointPos}");
     //}
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.F1))
+        {
+            godMode = !godMode;
+            Heal(maxHealth);
+        }
+    }
 }

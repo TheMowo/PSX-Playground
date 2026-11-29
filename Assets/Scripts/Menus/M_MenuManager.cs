@@ -156,6 +156,12 @@ public class M_MenuManager : MonoBehaviour
         UIFader.Instance.StartCoroutine(UIFader.Instance.DebugFadeOut());
     }
 
+    public void Button_Credits()
+    {
+        Debug.Log("Pressed Credits Button");
+        TransitionController.Instance.LoadSceneWithTransition(5);
+    }
+
     public void Button_OpenSettings()
     {
         M_MenuCam.Instance.SwitchToSettings();

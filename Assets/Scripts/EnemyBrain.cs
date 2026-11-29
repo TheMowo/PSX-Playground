@@ -15,6 +15,8 @@ public class EnemyBrain : MonoBehaviour
 {
     public event Action<EnemyState> OnStateChanged;
 
+    [SerializeField] private Animator animator;
+
     [SerializeField] private float attackRange = 3f;
     [SerializeField] private TextMeshProUGUI debugStateText;
 
@@ -44,24 +46,29 @@ public class EnemyBrain : MonoBehaviour
         if (!blackboard.IsAlive)
         {
             SetState(EnemyState.Dead);
+            animator.SetTrigger("Run");
             return;
         }
 
         if (!blackboard.IsAggro)
         {
             SetState(EnemyState.Dormant);
+            animator.SetTrigger("Idle");
             return;
         }
 
         if (blackboard.CurrentTarget == null)
         {
             SetState(EnemyState.Dormant);
+            animator.SetTrigger("Idle");
             return;
         }
 
         if (blackboard.IsAttacking)
         {
             SetState(EnemyState.Attack);
+            animator.SetTrigger("Attack");
+            M_AudioManager.Instance.Play_Enemy_Attack(gameObject);
             return;
         }
 

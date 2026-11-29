@@ -96,4 +96,9 @@ public class WorldButtonNavigator : Singleton<WorldButtonNavigator>
     {
         return currentMode;
     }
+
+    private void OnEnable()
+    {
+        M_AudioManager.Instance.Play_OST_MainMenu();
+    }
 }

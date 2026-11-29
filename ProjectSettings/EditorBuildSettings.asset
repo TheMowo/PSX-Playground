@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/3 - Section B.unity
     guid: 53491b21699c773449fcd4cd2ecb4582
+  - enabled: 1
+    path: Assets/Scenes/0 - Credits.unity
+    guid: f29e86afc80156b4ba868a9af0f4aecd
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

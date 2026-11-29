@@ -1,12 +1,11 @@
-using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
+using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
-public class CharacterMotor : MonoBehaviour
+public class CharacterMotor : Singleton<CharacterMotor>
 {
-    public static CharacterMotor Instance { get; private set; }
-
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 12f;
     [SerializeField] private float groundAcceleration = 30f;
@@ -41,6 +40,16 @@ public class CharacterMotor : MonoBehaviour
     [SerializeField] private float slideEndThreshold = 2f;
     [SerializeField] private float slideSteerStrength = 8f;
 
+    [Header("Slide Attack")]
+    [SerializeField] private float slideHorizontalForce = 25f;
+    [SerializeField] private float slideVerticalForce = 18f;
+
+    private readonly HashSet<EnemyLaunchable> hitEnemies = new();
+
+    [Header("Invincibility Frames")]
+    [SerializeField] private float dashIFrameDuration = 0.15f;
+    [SerializeField] private float slideIFrameDuration = 0.15f;
+
     [Header("Friction")]
     [SerializeField] private float friction = 4f;
 
@@ -67,6 +76,11 @@ public class CharacterMotor : MonoBehaviour
 
     private float lastDashTime;
 
+    private bool isInvincible;
+    private Coroutine iFrameCoroutine;
+
+    public bool IsInvincible => isInvincible;
+
     public bool isFirstPerson;
 
     public bool MovementEnabled { get; private set; } = true;
@@ -80,24 +94,22 @@ public class CharacterMotor : MonoBehaviour
         M_InputManager.Instance.DashPerformed -= OnDashPerformed;
     }
 
-    private void Awake()
+    protected override void Awake()
     {
-        Instance = this;
+        base.Awake();
 
         controller = GetComponent<CharacterController>();
 
         if (!playerAudio)
             playerAudio = GetComponent<PlayerAudio>();
 
-        if (!debugCanvas)
-            debugCanvas = GameObject.FindGameObjectWithTag("DebugCanvas");
+        //if (!debugCanvas)
+        //    debugCanvas = GameObject.FindGameObjectWithTag("DebugCanvas");
 
         if (!animator)
             animator = GetComponentInChildren<Animator>();
 
         characterCenter = controller.center;
-        Debug.Log($"Center: {controller.center}");
-
     }
 
     private void Start()
@@ -163,6 +175,51 @@ public class CharacterMotor : MonoBehaviour
     private void SetSlideCapsule()
     {
         controller.height = slideHeight;
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (!isSliding)
+            return;
+
+        EnemyLaunchable launchable = hit.collider.GetComponentInParent<EnemyLaunchable>();
+
+        if (launchable == null)
+            return;
+
+        if (hitEnemies.Contains(launchable))
+            return;
+
+        hitEnemies.Add(launchable);
+
+        Vector3 launchDirection = new Vector3(velocity.x, 0f, velocity.z).normalized;
+
+        if (launchDirection.sqrMagnitude < 0.01f)
+            launchDirection = transform.forward;
+
+        float currentSlideSpeed = new Vector3(velocity.x, 0f, velocity.z).magnitude;
+
+        float launchForce = slideHorizontalForce + currentSlideSpeed;
+
+        launchable.Launch(launchDirection, launchForce, slideVerticalForce);
+    }
+
+    private void StartIFrames(float duration)
+    {
+        if (iFrameCoroutine != null)
+            StopCoroutine(iFrameCoroutine);
+
+        iFrameCoroutine = StartCoroutine(IFrameCoroutine(duration));
+    }
+
+    private IEnumerator IFrameCoroutine(float duration)
+    {
+        isInvincible = true;
+
+        yield return new WaitForSeconds(duration);
+
+        isInvincible = false;
+        iFrameCoroutine = null;
     }
 
     #region Movement
@@ -370,6 +427,8 @@ public class CharacterMotor : MonoBehaviour
         lastDashTime = Time.time;
         isDashing = true;
 
+        StartIFrames(dashIFrameDuration);
+
         playerAudio?.PlayDash();
 
         Vector3 dashDirection =
@@ -396,6 +455,10 @@ public class CharacterMotor : MonoBehaviour
     private IEnumerator SlideCoroutine()
     {
         isSliding = true;
+
+        StartIFrames(slideIFrameDuration);
+
+        hitEnemies.Clear();
 
         SetSlideCapsule();
 
@@ -468,7 +531,6 @@ public class CharacterMotor : MonoBehaviour
         }
 
         SetStandingCapsule();
-
         isSliding = false;
     }
 

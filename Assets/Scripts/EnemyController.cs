@@ -64,6 +64,12 @@ public class EnemyController : MonoBehaviour
 
     private void HandleChase()
     {
+        if (!agent.enabled)
+            return;
+
+        if (!agent.isOnNavMesh)
+            return;
+
         if (blackboard.CurrentTarget == null)
             return;
 
@@ -72,6 +78,12 @@ public class EnemyController : MonoBehaviour
             nextPathUpdate = Time.time + pathRefreshRate;
 
             blackboard.CurrentDestination = blackboard.CurrentTarget.position;
+
+            if (!agent.enabled)
+                return;
+
+            if (!agent.isOnNavMesh)
+                return;
 
             agent.SetDestination(blackboard.CurrentDestination);
         }

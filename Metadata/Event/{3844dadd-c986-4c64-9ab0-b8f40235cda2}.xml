@@ -126,6 +126,9 @@
 	<object class="MixerBusFader" id="{87768b29-2c71-4021-9862-0ae406a11b47}" />
 	<object class="MixerBusFader" id="{9eb906e1-b093-446e-b1ec-4635c00f0f94}" />
 	<object class="SFXReverbEffect" id="{25ddf270-fb63-4fe5-ab66-6d8ea0a695ed}">
+		<property name="decayTime">
+			<value>700</value>
+		</property>
 		<property name="earlyDelay">
 			<value>10.5</value>
 		</property>

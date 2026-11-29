@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour, IDamageable
@@ -8,9 +9,12 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     [SerializeField] private bool isKillable = true;
 
-    [Header("")]
+    [Header("Assignables")]
     [SerializeField] private DamagePopup popupPrefab;
+    [SerializeField] private ParticleSystem bloodParticlePrefab;
     [SerializeField] private Transform headPosition;
+
+    private ParticleSystem bloodParticleInstance;
 
     public void Setup()
     {
@@ -21,6 +25,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     {
         currentHealth -= damageInfo.Damage;
         SpawnHitEffect(damageInfo.Damage);
+        SpawnBloodParticles();
 
         if (damageInfo.DamageType == DamageType.BoomerangOutgoing)
         {
@@ -58,7 +63,14 @@ public class EnemyHealth : MonoBehaviour, IDamageable
     private void Death()
     {
         M_ScoreManager.Instance.RegisterKill();
-        Destroy(this.gameObject);
+
+        foreach (Room room in registeredRooms)
+        {
+            if (room != null)
+                room.RemoveEnemy(this);
+        }
+
+        Destroy(gameObject);
     }
 
     private void SpawnHitEffect(float damage)
@@ -71,4 +83,18 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         popup.Initialize(damage);
     }
+
+    private void SpawnBloodParticles()
+    {
+        bloodParticleInstance = Instantiate(bloodParticlePrefab, headPosition.position, Quaternion.identity);
+    }
+
+    private readonly List<Room> registeredRooms = new();
+
+    public void RegisterRoom(Room room)
+    {
+        if (!registeredRooms.Contains(room))
+            registeredRooms.Add(room);
+    }
+
 }

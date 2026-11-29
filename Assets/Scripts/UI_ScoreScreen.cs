@@ -62,6 +62,7 @@ public class UI_ScoreScreen : MonoBehaviour
         winScreen.SetActive(true);
         yield return new WaitForSecondsRealtime(0.5f);
         StartCoroutine(RevealSequence());
+        M_AudioManager.Instance.Play_Win();
     }
 
     private IEnumerator RevealSequence()
@@ -71,6 +72,7 @@ public class UI_ScoreScreen : MonoBehaviour
             gameObject.SetActive(true);
             yield return new WaitForSecondsRealtime(delay);
         }
+        M_AudioManager.Instance.Play_OST_WinScreen();
     }
 
     [Button(ButtonSizes.Medium)]

@@ -1,5 +1,8 @@
 {
   "dependencies": {
+    "com.overdrive.shared": "file:../OverdrivePackageCache/com.overdrive.shared.tgz",
+    "com.overdrive.todo": "file:../OverdrivePackageCache/com.overdrive.todo.tgz",
+    "com.overdrive.toolset-manager": "file:../OverdrivePackageCache/com.overdrive.toolset-manager.tgz",
     "com.unity.2d.aseprite": "3.0.1",
     "com.unity.ai.navigation": "2.0.10",
     "com.unity.cinemachine": "3.1.5",

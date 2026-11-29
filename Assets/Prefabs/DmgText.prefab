@@ -169,15 +169,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: ouch
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 580a4c6336b45c24dac547c4427e7080, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: 2634ba5899c09f84a9c544a4cdaa3309, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: afef1012348254143be02a642244c7b5, type: 2}
+  m_sharedMaterial: {fileID: 8120005218808177144, guid: afef1012348254143be02a642244c7b5, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278247935
-  m_fontColor: {r: 1, g: 0.88235295, b: 0, a: 1}
+    rgba: 4278517892
+  m_fontColor: {r: 0.5188679, g: 0, b: 0.020964505, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -194,13 +194,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 60
-  m_fontSizeBase: 60
+  m_fontSize: 79.71
+  m_fontSizeBase: 79.71
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 16
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -286,21 +286,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   text: {fileID: 8229895445716110231}
-  minSize: 32
-  maxSize: 40
+  minSize: 50
+  maxSize: 64
   words:
-  - ouch
-  - owie
-  - youch
-  - hey!
-  - owww
-  - bliat
-  - mim!!
-  gravity: 8
+  - RAHHH
+  - GRAHHH
+  - ARGHH
+  - REHHH
+  - BLEHH
+  - AHHH
+  - ARGHHH
+  gravity: 6
   horizontalSpread: 1
-  minUpwardVelocity: 3
-  maxUpwardVelocity: 5
-  lifetime: 1
+  minUpwardVelocity: 4
+  maxUpwardVelocity: 6
+  lifetime: 1.5
   scaleCurve:
     serializedVersion: 2
     m_Curve:
@@ -357,3 +357,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Billboard
   useActiveCam: 0
+  restrictRotation: 0
+  maxAngleFromStart: 45

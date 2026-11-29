@@ -20,11 +20,11 @@ public class DeathBarrier : MonoBehaviour
             }
         }
 
-        if (other.TryGetComponent<IDamageable>(out IDamageable damageable))
+        else if (other.TryGetComponent<IDamageable>(out IDamageable damageable))
         {
             DamageType damageType = type;
 
-            DamageInfo damageInfo = new DamageInfo(999999, damageType, gameObject);
+            DamageInfo damageInfo = new DamageInfo(1000, damageType, gameObject);
 
             damageable.TakeDamage(damageInfo);
         }

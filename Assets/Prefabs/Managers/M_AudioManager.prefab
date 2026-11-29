@@ -1,0 +1,195 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &9126850353462095326
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3150283224488868661}
+  - component: {fileID: 8045891057618964543}
+  m_Layer: 0
+  m_Name: M_AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3150283224488868661
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9126850353462095326}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -45.7767, y: 33.75447, z: -138.6539}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8045891057618964543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9126850353462095326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 083c94e680f526d48b1be777f670fbf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::M_AudioManager
+  _persistBetweenScenes: 1
+  playerFootstepEvent:
+    Guid:
+      Data1: 1139006287
+      Data2: 1111062905
+      Data3: -97412948
+      Data4: -1780067047
+    Path: event:/Player/Move
+  playerJumpEvent:
+    Guid:
+      Data1: 944036573
+      Data2: 1281673606
+      Data3: -189222758
+      Data4: -1563609854
+    Path: event:/Player/Jump
+  playerLandEvent:
+    Guid:
+      Data1: 1687435953
+      Data2: 1076498934
+      Data3: 1535868563
+      Data4: 1963304407
+    Path: event:/Player/Land
+  playerDashEvent:
+    Guid:
+      Data1: -1890733909
+      Data2: 1108717972
+      Data3: -444627316
+      Data4: 1841354295
+    Path: event:/Player/Dash
+  playerDamageEvent:
+    Guid:
+      Data1: 860000201
+      Data2: 1238392815
+      Data3: -1439655502
+      Data4: -394908317
+    Path: event:/Player/TakeDamage
+  playerDeathEvent:
+    Guid:
+      Data1: -832571480
+      Data2: 1109879907
+      Data3: -1487801170
+      Data4: 1387701642
+    Path: event:/Player/Death
+  enemyDeathEvent:
+    Guid:
+      Data1: -312260498
+      Data2: 1278318029
+      Data3: 519308734
+      Data4: 1397937490
+    Path: event:/Enemy/Death
+  enemyAttackEvent:
+    Guid:
+      Data1: -1560880229
+      Data2: 1253870492
+      Data3: -675492441
+      Data4: 189560396
+    Path: event:/Enemy/Attack
+  enemyAggroEvent:
+    Guid:
+      Data1: 421645765
+      Data2: 1229929816
+      Data3: 1843035533
+      Data4: -1070280326
+    Path: event:/Enemy/Sees Player
+  coreInvalidEvent:
+    Guid:
+      Data1: 1440160498
+      Data2: 1295830284
+      Data3: -1109743997
+      Data4: -711470920
+    Path: event:/Core Invalid
+  coreUnlockEvent:
+    Guid:
+      Data1: 225039769
+      Data2: 1093184331
+      Data3: 672116923
+      Data4: -2147290816
+    Path: event:/Core Unlocked
+  coreCollectedEvent:
+    Guid:
+      Data1: -1056203739
+      Data2: 1306894753
+      Data3: -2140361335
+      Data4: -78607199
+    Path: event:/Core Collected
+  roomClearEvent:
+    Guid:
+      Data1: 155769875
+      Data2: 1180225405
+      Data3: 228459669
+      Data4: 1431274606
+    Path: event:/Room Cleared
+  winEvent:
+    Guid:
+      Data1: 225001585
+      Data2: 1228295311
+      Data3: -647848283
+      Data4: -2037077361
+    Path: event:/Win
+  uiTypewriterSoundEvent:
+    Guid:
+      Data1: -449611445
+      Data2: 1213558625
+      Data3: -371975032
+      Data4: -1711578792
+    Path: event:/Interface/Dialogue
+  uiButtonEnterEvent:
+    Guid:
+      Data1: 1461829356
+      Data2: 1293287974
+      Data3: -1058708346
+      Data4: -466812063
+    Path: event:/Interface/Button Enter
+  uiButtonConfirmEvent:
+    Guid:
+      Data1: 1062733545
+      Data2: 1316561414
+      Data3: 683943831
+      Data4: 996225451
+    Path: event:/Interface/Button Confirm
+  uiButtonExitEvent:
+    Guid:
+      Data1: 386078744
+      Data2: 1149517453
+      Data3: 2099528089
+      Data4: 793958437
+    Path: event:/Interface/Button Exit
+  ostMainMenu:
+    Guid:
+      Data1: 1975086705
+      Data2: 1272297072
+      Data3: -219621193
+      Data4: 364891697
+    Path: event:/Music/Main Menu BGM
+  ostGameplay:
+    Guid:
+      Data1: -2007837159
+      Data2: 1116186003
+      Data3: 1643427765
+      Data4: -467934818
+    Path: event:/Music/Gameplay BGM
+  ostWinScreen:
+    Guid:
+      Data1: -1298062937
+      Data2: 1188619907
+      Data3: -175423593
+      Data4: -849829920
+    Path: event:/Music/WinScreen BGM
+  musicFadeDuration: 3

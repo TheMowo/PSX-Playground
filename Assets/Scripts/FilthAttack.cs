@@ -81,6 +81,7 @@ public class FilthAttack : MonoBehaviour
 
         agent.enabled = false;
 
+        rb.isKinematic = false;
         rb.linearVelocity = Vector3.zero;
 
         Vector3 launchDirection = (targetPosition - transform.position).normalized;
@@ -105,5 +106,6 @@ public class FilthAttack : MonoBehaviour
         yield return new WaitForSeconds(attackCooldown);
 
         blackboard.AttackOnCooldown = false;
+        rb.isKinematic = true;
     }
 }
