@@ -12,12 +12,14 @@ public class PauseMenuController : MonoBehaviour
 
     private void OnEnable()
     {
-        animator?.Play("Open");
+        if (animator != null)
+            animator.Play("Open");
     }
 
     public void B_ResumeButton()
     {
-        animator?.Play("Close");
+        if (animator != null)
+            animator.Play("Close");
     }
 
     // Animation Event

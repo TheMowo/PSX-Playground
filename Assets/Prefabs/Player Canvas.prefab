@@ -33,9 +33,9 @@ RectTransform:
   - {fileID: 5697603407517763250}
   m_Father: {fileID: 5270717992191484849}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 396.00977, y: -41.164062}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 396.01, y: -41.164}
   m_SizeDelta: {x: 792.02, y: 82.328}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1741902234922337145
@@ -199,7 +199,7 @@ MonoBehaviour:
   targetText: time
   fadeWhite: {r: 1, g: 1, b: 1, a: 1}
   scrambleCharacters: 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*+-=<>
-  startDelay: 0
+  startDelay: 0.5
   revealDuration: 1
   scrambleInterval: 0.04
   runFadeSequence: 0
@@ -634,7 +634,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 409.52304, y: -271.549}
+  m_AnchoredPosition: {x: 409.52307, y: -271.549}
   m_SizeDelta: {x: 738.7449, y: 368.3307}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1030830475809047273
@@ -1034,7 +1034,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 247.5, y: -38.834}
+  m_AnchoredPosition: {x: 247.5, y: -38.833984}
   m_SizeDelta: {x: 424.2557, y: 77.098}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6970107918490375814
@@ -1501,7 +1501,7 @@ MonoBehaviour:
   targetText: +1263
   fadeWhite: {r: 1, g: 1, b: 1, a: 1}
   scrambleCharacters: 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*+-=<>
-  startDelay: 0
+  startDelay: 3.5
   revealDuration: 1
   scrambleInterval: 0.04
   runFadeSequence: 0
@@ -2568,7 +2568,7 @@ MonoBehaviour:
   targetText: 1:48.00
   fadeWhite: {r: 1, g: 1, b: 1, a: 1}
   scrambleCharacters: 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*+-=<>
-  startDelay: 0
+  startDelay: 0.75
   revealDuration: 1
   scrambleInterval: 0.04
   runFadeSequence: 0
@@ -2967,7 +2967,7 @@ MonoBehaviour:
   targetText: points
   fadeWhite: {r: 1, g: 1, b: 1, a: 1}
   scrambleCharacters: 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*+-=<>
-  startDelay: 0
+  startDelay: 1.5
   revealDuration: 1
   scrambleInterval: 0.04
   runFadeSequence: 0
@@ -4034,16 +4034,16 @@ Canvas:
   serializedVersion: 3
   m_RenderMode: 0
   m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
+  m_PlaneDistance: 0
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
+  m_VertexColorAlwaysGammaSpace: 1
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: -2127428585
   m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!114 &5477506714631710445
@@ -6452,9 +6452,9 @@ RectTransform:
   - {fileID: 328466436869906500}
   m_Father: {fileID: 5270717992191484849}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 396.01, y: -205.82}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 792.02, y: 82.328}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6375127485708699362
@@ -6686,7 +6686,7 @@ MonoBehaviour:
   targetText: 15360
   fadeWhite: {r: 1, g: 1, b: 1, a: 1}
   scrambleCharacters: 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*+-=<>
-  startDelay: 0
+  startDelay: 2.5
   revealDuration: 1
   scrambleInterval: 0.04
   runFadeSequence: 0
@@ -7589,7 +7589,7 @@ MonoBehaviour:
   targetText: restart
   fadeWhite: {r: 1, g: 1, b: 1, a: 1}
   scrambleCharacters: 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*+-=<>
-  startDelay: 0
+  startDelay: 4
   revealDuration: 1
   scrambleInterval: 0.04
   runFadeSequence: 0
@@ -8564,7 +8564,7 @@ MonoBehaviour:
   targetText: bonus
   fadeWhite: {r: 1, g: 1, b: 1, a: 1}
   scrambleCharacters: 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*+-=<>
-  startDelay: 0
+  startDelay: 3
   revealDuration: 1
   scrambleInterval: 0.04
   runFadeSequence: 0
@@ -8740,7 +8740,7 @@ MonoBehaviour:
   targetText: kills
   fadeWhite: {r: 1, g: 1, b: 1, a: 1}
   scrambleCharacters: 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*+-=<>
-  startDelay: 0
+  startDelay: 1
   revealDuration: 1
   scrambleInterval: 0.04
   runFadeSequence: 0
@@ -8916,7 +8916,7 @@ MonoBehaviour:
   targetText: 12420
   fadeWhite: {r: 1, g: 1, b: 1, a: 1}
   scrambleCharacters: 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*+-=<>
-  startDelay: 0
+  startDelay: 1.75
   revealDuration: 1
   scrambleInterval: 0.04
   runFadeSequence: 0
@@ -9303,7 +9303,7 @@ MonoBehaviour:
   targetText: return to lobby
   fadeWhite: {r: 1, g: 1, b: 1, a: 1}
   scrambleCharacters: 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*+-=<>
-  startDelay: 0
+  startDelay: 4
   revealDuration: 1
   scrambleInterval: 0.04
   runFadeSequence: 0
@@ -9792,7 +9792,7 @@ MonoBehaviour:
   targetText: 67
   fadeWhite: {r: 1, g: 1, b: 1, a: 1}
   scrambleCharacters: 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*+-=<>
-  startDelay: 0
+  startDelay: 1.25
   revealDuration: 1
   scrambleInterval: 0.04
   runFadeSequence: 0
@@ -9848,9 +9848,9 @@ RectTransform:
   - {fileID: 5036828804137060171}
   m_Father: {fileID: 5270717992191484849}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 396.01, y: -123.492004}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 792.02, y: 82.328}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3172570153599137093
@@ -10638,9 +10638,9 @@ RectTransform:
   - {fileID: 3446150712508652910}
   m_Father: {fileID: 3407682693599893730}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 396.01, y: -123.492004}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 792.02, y: 82.328}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9027648201510190791
@@ -12407,7 +12407,7 @@ MonoBehaviour:
   targetText: total
   fadeWhite: {r: 1, g: 1, b: 1, a: 1}
   scrambleCharacters: 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*+-=<>
-  startDelay: 0
+  startDelay: 2.25
   revealDuration: 1
   scrambleInterval: 0.04
   runFadeSequence: 0
@@ -12780,7 +12780,7 @@ MonoBehaviour:
   targetText: next
   fadeWhite: {r: 1, g: 1, b: 1, a: 1}
   scrambleCharacters: 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*+-=<>
-  startDelay: 0
+  startDelay: 4
   revealDuration: 1
   scrambleInterval: 0.04
   runFadeSequence: 0
@@ -13155,7 +13155,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 396.01004, y: -41.506104}
+  m_AnchoredPosition: {x: 396.01007, y: -41.506104}
   m_SizeDelta: {x: 792.02, y: 177.5135}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5856372396217491210
@@ -13603,9 +13603,9 @@ RectTransform:
   - {fileID: 103482823265953294}
   m_Father: {fileID: 3407682693599893730}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 396.00977, y: -41.164062}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 396.01, y: -41.164}
   m_SizeDelta: {x: 792.02, y: 82.328}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3624263334844340269

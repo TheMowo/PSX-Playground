@@ -15,7 +15,7 @@ MonoBehaviour:
   Path: Assets/FMOD Banks/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639315908023553230
+  lastModified: 639316340214618510
   FileSizes: []
   Exists: 1
 --- !u!114 &-7074766309233057815
@@ -135,33 +135,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
---- !u!114 &-5644683916377135204
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Music/Gameplay BGM
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Music/Gameplay BGM
-  Guid:
-    Data1: -2007837159
-    Data2: 1116186003
-    Data3: 1643427765
-    Data4: -467934818
-  Banks:
-  - {fileID: 2297987865589521812}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 195317
 --- !u!114 &-5186013683585498666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208,6 +181,33 @@ MonoBehaviour:
   lastModified: 639178900352333033
   FileSizes: []
   Exists: 1
+--- !u!114 &-3059565925169109815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/WinScreen BGM
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Music/WinScreen BGM
+  Guid:
+    Data1: -1298062937
+    Data2: 1188619907
+    Data3: -175423593
+    Data4: -849829920
+  Banks:
+  - {fileID: 2297987865589521812}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
 --- !u!114 &-2530414617659029414
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -369,25 +369,7 @@ MonoBehaviour:
   Path: Assets/FMOD Banks/Desktop/UI.bank
   Name: UI
   StudioPath: bank:/UI
-  lastModified: 639315835075616876
-  FileSizes: []
-  Exists: 1
---- !u!114 &-1328698551597203676
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
-  m_Name: bank:/Ambience.bank
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
-  Path: Assets/FMOD Banks/Desktop/Ambience.bank
-  Name: Ambience
-  StudioPath: bank:/Ambience
-  lastModified: 639314078242989355
+  lastModified: 639316340215168097
   FileSizes: []
   Exists: 1
 --- !u!114 &-907350594193224855
@@ -486,36 +468,9 @@ MonoBehaviour:
   Path: Assets/FMOD Banks/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639315835074687871
+  lastModified: 639316340212174637
   FileSizes: []
   Exists: 1
---- !u!114 &-590412379753693626
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Music/WinScreen BGM
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Music/WinScreen BGM
-  Guid:
-    Data1: -1298062937
-    Data2: 1188619907
-    Data3: -175423593
-    Data4: -849829920
-  Banks:
-  - {fileID: 2297987865589521812}
-  IsStream: 0
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -530,7 +485,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EventCache
   EditorBanks:
   - {fileID: 5213571251686078616}
-  - {fileID: -1328698551597203676}
   - {fileID: -725076100890193299}
   - {fileID: 2297987865589521812}
   - {fileID: -7561490944828950986}
@@ -541,9 +495,6 @@ MonoBehaviour:
   - {fileID: 1874427163629954604}
   - {fileID: -1600071427729743694}
   - {fileID: 3301553701476413944}
-  - {fileID: -5644683916377135204}
-  - {fileID: 4940210409606190357}
-  - {fileID: -590412379753693626}
   - {fileID: 1865259028642186873}
   - {fileID: 7351684731316190301}
   - {fileID: -6587294782849366990}
@@ -557,13 +508,16 @@ MonoBehaviour:
   - {fileID: -5725181041650369118}
   - {fileID: -6805653294399290667}
   - {fileID: 2569673284520545406}
+  - {fileID: 2865935173660926776}
+  - {fileID: 7430256143735536910}
+  - {fileID: -3059565925169109815}
   EditorParameters: []
   MasterBanks:
   - {fileID: -725076100890193299}
   StringsBanks:
   - {fileID: 5213571251686078616}
   cacheVersion: 131859
-  cacheTime: 639315908023553230
+  cacheTime: 639316340215168097
   SerializableEventsDict:
   - key: event:/Player/Move
     index: 0
@@ -575,38 +529,32 @@ MonoBehaviour:
     index: 3
   - key: event:/Player/Jump
     index: 4
-  - key: event:/Music/Gameplay BGM
-    index: 5
-  - key: event:/Music/Main Menu BGM
-    index: 6
-  - key: event:/Music/WinScreen BGM
-    index: 7
   - key: event:/Interface/Dialogue
-    index: 8
+    index: 5
   - key: event:/Interface/Button Exit
-    index: 9
+    index: 6
   - key: event:/Interface/Button Confirm
-    index: 10
+    index: 7
   - key: event:/Interface/Button Enter
-    index: 11
+    index: 8
   - key: event:/Room Cleared
-    index: 12
+    index: 9
   - key: event:/Core Collected
-    index: 13
+    index: 10
   - key: event:/Enemy/Death
-    index: 14
+    index: 11
   - key: event:/Core Unlocked
-    index: 15
+    index: 12
   - key: event:/Enemy/Attack
-    index: 16
+    index: 13
   - key: event:/Enemy/Sees Player
-    index: 17
+    index: 14
   - key: event:/Player/TakeDamage
-    index: 18
+    index: 15
   - key: event:/Core Invalid
-    index: 19
+    index: 16
   - key: event:/Win
-    index: 20
+    index: 17
 --- !u!114 &1047012777905118393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -680,8 +628,8 @@ MonoBehaviour:
     Data3: -371975032
     Data4: -1711578792
   Banks:
-  - {fileID: -1431414042444535214}
   - {fileID: -7561490944828950986}
+  - {fileID: -1431414042444535214}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -731,7 +679,7 @@ MonoBehaviour:
   Path: Assets/FMOD Banks/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639315876478231746
+  lastModified: 639316340213089282
   FileSizes: []
   Exists: 1
 --- !u!114 &2334100143534370378
@@ -810,6 +758,33 @@ MonoBehaviour:
   - Name: 
     Value: 1026
   Exists: 1
+--- !u!114 &2865935173660926776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/Gameplay BGM
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Music/Gameplay BGM
+  Guid:
+    Data1: -2007837159
+    Data2: 1116186003
+    Data3: 1643427765
+    Data4: -467934818
+  Banks:
+  - {fileID: 2297987865589521812}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 195317
 --- !u!114 &3017900172152628255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -945,33 +920,6 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 2381
---- !u!114 &4940210409606190357
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Music/Main Menu BGM
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Music/Main Menu BGM
-  Guid:
-    Data1: 1975086705
-    Data2: 1272297072
-    Data3: -219621193
-    Data4: 364891697
-  Banks:
-  - {fileID: 2297987865589521812}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 0
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 104040
 --- !u!114 &5213571251686078616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -987,10 +935,10 @@ MonoBehaviour:
   Path: Assets/FMOD Banks/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639315835074707960
+  lastModified: 639316340212210544
   FileSizes:
   - Name: 
-    Value: 1896
+    Value: 1960
   Exists: 1
 --- !u!114 &6119243461079413809
 MonoBehaviour:
@@ -1037,6 +985,33 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 0
+--- !u!114 &7430256143735536910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/Main Menu BGM
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/Music/Main Menu BGM
+  Guid:
+    Data1: 1975086705
+    Data2: 1272297072
+    Data3: -219621193
+    Data4: 364891697
+  Banks:
+  - {fileID: 2297987865589521812}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 104040
 --- !u!114 &8653944035271562031
 MonoBehaviour:
   m_ObjectHideFlags: 0

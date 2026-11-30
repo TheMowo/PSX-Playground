@@ -2,6 +2,7 @@ using Sirenix.Utilities;
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(BoxCollider))]
 public class Room : MonoBehaviour
 {
     [SerializeField] private List<EnemyHealth> enemies = new();
@@ -9,6 +10,7 @@ public class Room : MonoBehaviour
     [SerializeField] private List<Door> doors = new();
 
     private bool playerInside;
+    private bool roomCleared;
 
     public IReadOnlyList<EnemyHealth> Enemies => enemies;
 
@@ -24,16 +26,16 @@ public class Room : MonoBehaviour
 
         foreach (Door door in doors)
         {
-            door.SetLocked(true);
+            if (door != null)
+                door.SetLocked(true);
         }
 
-        if (!enemies.IsNullOrEmpty())
+        // Remove missing references assigned in inspector.
+        enemies.RemoveAll(e => e == null);
+
+        foreach (EnemyHealth enemy in enemies)
         {
-            foreach (EnemyHealth enemy in enemies)
-            {
-                enemies.Add(enemy);
-                enemy.RegisterRoom(this);
-            }
+            enemy.RegisterRoom(this);
         }
     }
 
@@ -47,14 +49,16 @@ public class Room : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.TryGetComponent<PlayerPublicRef>(out _))
-        {
-            playerInside = true;
+        if (!other.TryGetComponent<PlayerPublicRef>(out _))
+            return;
 
-            if (enemies.IsNullOrEmpty())
-            {
-                RoomCleared();
-            }
+        playerInside = true;
+
+        CleanupEnemyList();
+
+        if (enemies.Count == 0)
+        {
+            RoomCleared();
         }
     }
 
@@ -70,19 +74,36 @@ public class Room : MonoBehaviour
     {
         enemies.Remove(enemy);
 
+        CleanupEnemyList();
+
+        Debug.Log($"Enemies remaining: {enemies.Count}");
+
         if (enemies.Count == 0)
+        {
             RoomCleared();
+        }
+    }
+
+    private void CleanupEnemyList()
+    {
+        enemies.RemoveAll(e => e == null);
     }
 
     private void RoomCleared()
     {
+        if (roomCleared)
+            return;
+
+        roomCleared = true;
+
         Debug.Log("Room Cleared!");
 
         M_AudioManager.Instance.Play_Room_Clear();
 
         foreach (Door door in doors)
         {
-            door.SetLocked(false);
+            if (door != null)
+                door.SetLocked(false);
         }
 
         if (core != null)
@@ -91,20 +112,24 @@ public class Room : MonoBehaviour
 
     private void ForceClearRoom()
     {
-        // Copy list to avoid modification during iteration.
-        List<EnemyHealth> enemiesToRemove = new(enemies);
+        List<EnemyHealth> enemiesToKill = new(enemies);
 
-        foreach (EnemyHealth enemy in enemiesToRemove)
+        foreach (EnemyHealth enemy in enemiesToKill)
         {
             if (enemy == null)
                 continue;
 
-            DamageInfo dmgInfo = new DamageInfo(9999, DamageType.Void, gameObject);
+            DamageInfo dmgInfo =
+                new DamageInfo(9999, DamageType.Void, gameObject);
+
             enemy.TakeDamage(dmgInfo);
         }
 
-        enemies.Clear();
+        CleanupEnemyList();
 
-        RoomCleared();
+        if (enemies.Count == 0)
+        {
+            RoomCleared();
+        }
     }
 }

@@ -60,7 +60,7 @@
 			<destination>{8d5b6cea-4a9b-4025-bd6d-cd170b3892d4}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{d8d56a6c-9374-4f19-be24-349beccf5942}</destination>
+			<destination>{e3ac2c93-0d7e-4036-bb9e-74d019821761}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{32298af3-be5e-4ff4-bab1-355d31dfe90c}" />
@@ -98,7 +98,6 @@
 		</relationship>
 	</object>
 	<object class="MultiSound" id="{71a383de-7e38-4363-90ee-b8b1880e3aad}">
-		<property name="name" />
 		<property name="pitch">
 			<value>-0.300000012</value>
 		</property>
